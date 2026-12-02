@@ -132,7 +132,7 @@ export function Projects() {
                       <span className="font-mono text-xs text-neutral-400">
                         {project.category}
                       </span>
-                      <span className="font-mono text-xs text-neutral-500">
+                      <span className="font-mono text-xs text-neutral-400">
                         {project.year}
                       </span>
                     </div>

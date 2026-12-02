@@ -70,7 +70,7 @@ export function Contact() {
 
             <div className="mt-8 space-y-4">
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <p className="font-mono text-xs uppercase tracking-wider text-neutral-400">
                   Email direct
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -102,7 +102,7 @@ export function Contact() {
               </div>
 
               <div className="pt-2">
-                <p className="font-mono text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                <p className="font-mono text-xs uppercase tracking-wider text-neutral-400">
                   Réseaux
                 </p>
                 <div className="mt-2 flex flex-wrap gap-4">

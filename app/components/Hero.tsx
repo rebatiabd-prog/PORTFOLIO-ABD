@@ -21,20 +21,20 @@ export function Hero() {
       </div>
 
       {/* Barre supérieure (métadonnées aux coins) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-8 font-mono text-xs uppercase tracking-widest text-neutral-500 sm:px-6 lg:px-8 dark:text-neutral-400">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-8 font-mono text-xs uppercase tracking-widest text-neutral-400 sm:px-6 lg:px-8">
         <span>{PROFILE.role}</span>
-        <span>{new Date().getFullYear()}</span>
+        <span className="shrink-0">{new Date().getFullYear()}</span>
       </div>
 
       {/* Centre : Typographie WOW */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-12 text-center sm:px-6 lg:px-8">
         <div className="relative inline-flex flex-col items-center">
           <div className="overflow-hidden">
-            <h1 className="animate-text-reveal font-display text-5xl font-extrabold uppercase tracking-tight text-neutral-900 sm:text-7xl md:text-8xl lg:text-9xl dark:text-neutral-50">
+            <h1 className="animate-text-reveal font-display text-5xl font-extrabold uppercase tracking-tight text-neutral-50 sm:text-7xl md:text-8xl lg:text-9xl">
               PORTFOLIO
             </h1>
           </div>
-          <div className="-mt-3 overflow-hidden sm:-mt-5">
+          <div className="-mt-3 overflow-hidden pb-1 sm:-mt-5">
             <p
               style={{ animationDelay: "150ms" }}
               className="animate-text-reveal font-serif text-4xl italic tracking-wide text-neutral-300 sm:text-6xl md:text-7xl"
@@ -57,11 +57,11 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Barre inférieure discrète */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-end px-4 pb-8 font-mono text-xs text-neutral-500 sm:px-6 lg:px-8 dark:text-neutral-400">
+      {/* Barre inférieure centrée (dégagée du bouton WhatsApp) */}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-center px-4 pb-8 font-mono text-xs text-neutral-400 sm:px-6 lg:px-8">
         <a
           href="#projets"
-          className="inline-flex items-center gap-1.5 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
+          className="inline-flex items-center gap-1.5 transition-colors hover:text-neutral-100"
         >
           <span>Scroll</span>
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

@@ -10,6 +10,11 @@ export function RevealHeading({ children, className = "" }: RevealHeadingProps) 
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(true);
+      return;
+    }
+
     const el = ref.current;
     if (!el) return;
 
@@ -28,7 +33,7 @@ export function RevealHeading({ children, className = "" }: RevealHeadingProps) 
   }, []);
 
   return (
-    <div ref={ref} className="overflow-hidden">
+    <div ref={ref} className="overflow-hidden pb-1">
       <h2
         className={`font-display text-4xl font-extrabold uppercase tracking-tight text-neutral-50 sm:text-5xl ${
           visible ? "animate-text-reveal" : "translate-y-full opacity-0"
