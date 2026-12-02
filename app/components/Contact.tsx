@@ -76,7 +76,7 @@ export function Contact() {
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="font-mono text-sm font-medium text-neutral-100 underline decoration-neutral-700 underline-offset-4 transition-colors hover:decoration-neutral-300"
+                    className="break-all font-mono text-sm font-medium text-neutral-100 underline decoration-neutral-700 underline-offset-4 transition-colors hover:decoration-neutral-300"
                   >
                     {PROFILE.email}
                   </a>

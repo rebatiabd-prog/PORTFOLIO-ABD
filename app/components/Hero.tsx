@@ -3,7 +3,7 @@ import { PROFILE } from "../data/portfolio";
 
 export function Hero() {
   return (
-    <section className="relative -mt-[4.5rem] flex min-h-svh flex-col justify-between overflow-hidden bg-gradient-to-b from-neutral-900/60 via-neutral-950 to-neutral-950 pt-[4.5rem]">
+    <section className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-gradient-to-b from-neutral-900/60 via-neutral-950 to-neutral-950 pt-20 sm:pt-24">
       {/* Trame de points subtile en arrière-plan */}
       <div
         aria-hidden="true"
@@ -21,23 +21,23 @@ export function Hero() {
       </div>
 
       {/* Barre supérieure (métadonnées aux coins) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-8 font-mono text-xs uppercase tracking-widest text-neutral-400 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-4 font-mono text-[11px] uppercase tracking-wider text-neutral-400 sm:px-6 sm:pt-6 sm:text-xs sm:tracking-widest lg:px-8">
         <span>{PROFILE.role}</span>
         <span className="shrink-0">{new Date().getFullYear()}</span>
       </div>
 
-      {/* Centre : Typographie WOW */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-12 text-center sm:px-6 lg:px-8">
-        <div className="relative inline-flex flex-col items-center">
-          <div className="overflow-hidden">
-            <h1 className="animate-text-reveal font-display text-5xl font-extrabold uppercase tracking-tight text-neutral-50 sm:text-7xl md:text-8xl lg:text-9xl">
+      {/* Centre : Typographie WOW fluide sans débordement */}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-10 text-center sm:px-6 sm:py-12 lg:px-8">
+        <div className="relative inline-flex max-w-full flex-col items-center">
+          <div className="max-w-full overflow-hidden">
+            <h1 className="animate-text-reveal font-display text-[clamp(2rem,10.5vw,8rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-neutral-50">
               PORTFOLIO
             </h1>
           </div>
-          <div className="-mt-3 overflow-hidden pb-1 sm:-mt-5">
+          <div className="-mt-2 max-w-full overflow-hidden pb-1 sm:-mt-4">
             <p
               style={{ animationDelay: "150ms" }}
-              className="animate-text-reveal font-serif text-4xl italic tracking-wide text-neutral-300 sm:text-6xl md:text-7xl"
+              className="animate-text-reveal font-serif text-[clamp(2rem,9vw,4.5rem)] italic leading-[1.1] tracking-wide text-neutral-300"
             >
               {PROFILE.name}
             </p>
@@ -46,12 +46,12 @@ export function Hero() {
 
         <div
           style={{ animationDelay: "300ms" }}
-          className="animate-fade-up mt-10 flex flex-wrap items-center justify-center gap-4"
+          className="animate-fade-up mt-8 flex w-full max-w-xs flex-col items-center justify-center gap-3 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:gap-4"
         >
-          <a href="#projets" className="btn-shimmer">
+          <a href="#projets" className="btn-shimmer w-full sm:w-auto">
             Voir les projets
           </a>
-          <a href="#contact" className="btn-shimmer-secondary">
+          <a href="#contact" className="btn-shimmer-secondary w-full sm:w-auto">
             Me contacter
           </a>
         </div>

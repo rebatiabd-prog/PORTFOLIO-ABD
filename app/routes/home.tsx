@@ -160,7 +160,7 @@ export async function action({ request }: Route.ActionArgs) {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100">
+    <div className="min-h-screen overflow-x-clip bg-neutral-950 text-neutral-100">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-neutral-100 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-neutral-950"
