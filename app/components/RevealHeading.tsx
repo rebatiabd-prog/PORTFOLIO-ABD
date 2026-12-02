@@ -35,7 +35,7 @@ export function RevealHeading({ children, className = "" }: RevealHeadingProps) 
   return (
     <div ref={ref} className="overflow-hidden pb-1">
       <h2
-        className={`font-display text-[clamp(1.45rem,6.2vw,3rem)] font-extrabold uppercase leading-[1.1] tracking-tight text-neutral-50 break-words ${
+        className={`font-display text-[clamp(1.25rem,5.4vw,3rem)] font-extrabold uppercase leading-[1.1] tracking-tight text-neutral-50 break-words ${
           visible ? "animate-text-reveal" : "translate-y-full opacity-0"
         } ${className}`}
       >

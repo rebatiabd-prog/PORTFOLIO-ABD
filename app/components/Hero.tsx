@@ -29,15 +29,15 @@ export function Hero() {
       {/* Centre : Typographie WOW fluide sans débordement */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-10 text-center sm:px-6 sm:py-12 lg:px-8">
         <div className="relative inline-flex max-w-full flex-col items-center">
-          <div className="max-w-full overflow-hidden">
-            <h1 className="animate-text-reveal font-display text-[clamp(2rem,10.5vw,8rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-neutral-50">
+          <div className="max-w-full overflow-hidden px-1">
+            <h1 className="animate-text-reveal font-display text-[clamp(1.65rem,8.4vw,7.5rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-neutral-50">
               PORTFOLIO
             </h1>
           </div>
-          <div className="-mt-2 max-w-full overflow-hidden pb-1 sm:-mt-4">
+          <div className="-mt-1.5 max-w-full overflow-hidden px-2 pb-1 sm:-mt-4">
             <p
               style={{ animationDelay: "150ms" }}
-              className="animate-text-reveal font-serif text-[clamp(2rem,9vw,4.5rem)] italic leading-[1.1] tracking-wide text-neutral-300"
+              className="animate-text-reveal font-serif text-[clamp(1.75rem,8vw,4.5rem)] italic leading-[1.1] tracking-wide text-neutral-300"
             >
               {PROFILE.name}
             </p>
