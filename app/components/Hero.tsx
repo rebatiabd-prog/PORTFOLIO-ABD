@@ -26,18 +26,18 @@ export function Hero() {
         <span className="shrink-0">{new Date().getFullYear()}</span>
       </div>
 
-      {/* Centre : Typographie WOW fluide sans débordement */}
+      {/* Centre : Typographie WOW fluide sans rognage */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-10 text-center sm:px-6 sm:py-12 lg:px-8">
-        <div className="relative inline-flex max-w-full flex-col items-center">
-          <div className="max-w-full overflow-hidden px-1">
-            <h1 className="animate-text-reveal font-display text-[clamp(1.65rem,8.4vw,7.5rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-neutral-50">
+        <div className="relative flex w-full flex-col items-center">
+          <div className="[clip-path:inset(-20%_-20%_0_-20%)]">
+            <h1 className="animate-text-reveal whitespace-nowrap font-display text-[clamp(1.45rem,7.2vw,5.75rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-neutral-50">
               PORTFOLIO
             </h1>
           </div>
-          <div className="-mt-1.5 max-w-full overflow-hidden px-2 pb-1 sm:-mt-4">
+          <div className="-mt-1.5 pb-1 [clip-path:inset(-20%_-20%_0_-20%)] sm:-mt-3">
             <p
               style={{ animationDelay: "150ms" }}
-              className="animate-text-reveal font-serif text-[clamp(1.75rem,8vw,4.5rem)] italic leading-[1.1] tracking-wide text-neutral-300"
+              className="animate-text-reveal font-serif text-[clamp(1.65rem,7.5vw,4.25rem)] italic leading-[1.1] tracking-wide text-neutral-300"
             >
               {PROFILE.name}
             </p>
