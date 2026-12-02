@@ -8,7 +8,7 @@ const CATEGORIES = ["Tous", "Site Vitrine", "Applications Web", "Design Systems"
 export function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>("Tous");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const filteredProjects =
@@ -36,7 +36,7 @@ export function Projects() {
       document.addEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "hidden";
       requestAnimationFrame(() => {
-        closeButtonRef.current?.focus();
+        dialogRef.current?.focus();
       });
     }
     return () => {
@@ -184,93 +184,77 @@ export function Projects() {
 
       {activeProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/75 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/80 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
           onClick={closeModal}
         >
           <div
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-neutral-800 bg-neutral-900 p-6 shadow-xl sm:p-8"
+            ref={dialogRef}
+            tabIndex={-1}
+            className="flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-[#111215] shadow-2xl focus:outline-none"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
+            {/* En-tête compact */}
+            <div className="flex items-center justify-between gap-4 border-b border-neutral-800/80 px-5 py-4 sm:px-6">
               <div>
-                <p className="font-mono text-xs text-neutral-400">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
                   {activeProject.category} · {activeProject.year}
                 </p>
                 <h3
                   id="modal-title"
-                  className="mt-1 text-xl font-semibold text-neutral-50 sm:text-2xl"
+                  className="mt-0.5 text-lg font-semibold text-neutral-50 sm:text-xl"
                 >
                   {activeProject.title}
                 </h3>
               </div>
               <button
-                ref={closeButtonRef}
                 type="button"
                 onClick={closeModal}
                 aria-label="Fermer la fenêtre"
-                className="rounded-full p-1.5 text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-800 text-neutral-400 transition-colors hover:border-neutral-700 hover:bg-neutral-800 hover:text-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            {activeProject.image && (
-              <div className="mt-5 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950">
-                <img
-                  src={activeProject.image}
-                  alt={`Capture d'écran de ${activeProject.title}`}
-                  width={1280}
-                  height={800}
-                  className="aspect-[16/10] w-full origin-left scale-[1.02] object-cover object-top"
-                />
-              </div>
-            )}
+            {/* Contenu simplifié (scroll sombre fin uniquement si nécessaire) */}
+            <div className="scrollbar-dark overflow-y-auto">
+              {activeProject.image && (
+                <div className="overflow-hidden border-b border-neutral-800/80 bg-neutral-950">
+                  <img
+                    src={activeProject.image}
+                    alt={`Capture d'écran de ${activeProject.title}`}
+                    width={1280}
+                    height={800}
+                    className="aspect-[16/10] w-full origin-left scale-[1.02] object-cover object-top"
+                  />
+                </div>
+              )}
 
-            <div className="mt-6 space-y-5 text-sm leading-relaxed">
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-neutral-400">
-                  Problématique
-                </h4>
-                <p className="mt-1.5 text-neutral-300">
-                  {activeProject.problem}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-neutral-400">
-                  Solution technique
-                </h4>
-                <p className="mt-1.5 text-neutral-300">
+              <div className="space-y-5 p-5 sm:p-6">
+                <p className="text-sm leading-relaxed text-neutral-300">
                   {activeProject.solution}
                 </p>
-              </div>
 
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-neutral-400">
-                  Impact mesuré
-                </h4>
-                <ul className="mt-2 space-y-1.5">
+                <ul className="space-y-2">
                   {activeProject.impact.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-neutral-300">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-neutral-300 sm:text-sm"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-400" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-neutral-400">
-                  Stack utilisée
-                </h4>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 pt-1">
                   {activeProject.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-neutral-800 px-3 py-1 font-mono text-xs text-neutral-200"
+                      className="rounded-full border border-neutral-800 bg-neutral-900 px-2.5 py-1 font-mono text-[11px] text-neutral-300"
                     >
                       {tech}
                     </span>
@@ -279,19 +263,9 @@ export function Projects() {
               </div>
             </div>
 
+            {/* Pied fixe : actions toujours visibles */}
             {(activeProject.liveUrl || activeProject.repoUrl) && (
-              <div className="mt-8 flex flex-wrap gap-3 border-t border-neutral-800 pt-5">
-                {activeProject.liveUrl && (
-                  <a
-                    href={activeProject.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-shimmer gap-1.5 px-4! py-2! text-xs!"
-                  >
-                    <span>Voir le site</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
+              <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-neutral-800/80 bg-[#0B0C0E] px-5 py-3.5 sm:px-6">
                 {activeProject.repoUrl && (
                   <a
                     href={activeProject.repoUrl}
@@ -300,6 +274,17 @@ export function Projects() {
                     className="btn-shimmer-secondary gap-1.5 px-4! py-2! text-xs!"
                   >
                     <span>Code source</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                {activeProject.liveUrl && (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-shimmer gap-1.5 px-4! py-2! text-xs!"
+                  >
+                    <span>Voir le site</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 )}
