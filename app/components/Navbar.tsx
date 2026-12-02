@@ -65,9 +65,17 @@ export function Navbar() {
       >
         <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
           <a
-            href="#"
-            onClick={() => setMenuOpen(false)}
-            aria-label="Accueil REBATI ABD"
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              setActiveSection("");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              if (window.location.hash) {
+                window.history.replaceState(null, "", window.location.pathname);
+              }
+            }}
+            aria-label="Revenir en haut — REBATI ABD"
             className="group inline-flex min-w-0 items-center text-neutral-100 transition-opacity hover:opacity-85"
           >
             <BrandLockup className="h-[18px] w-auto sm:h-6" />
