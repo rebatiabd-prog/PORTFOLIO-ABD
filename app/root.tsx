@@ -30,6 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#09090B" />
         <Meta />
         <Links />
       </head>
@@ -47,15 +48,17 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
+  let code = "Erreur";
+  let title = "Une erreur inattendue est survenue.";
+  let details = "Veuillez réessayer ou revenir à la page d'accueil.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
+    code = String(error.status);
+    title = error.status === 404 ? "Page introuvable" : "Erreur serveur";
     details =
       error.status === 404
-        ? "The requested page could not be found."
+        ? "La page que vous cherchez n'existe pas ou a été déplacée."
         : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;
@@ -63,11 +66,21 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
+    <main className="flex min-h-svh flex-col items-center justify-center bg-[#09090B] px-4 text-center text-neutral-100">
+      <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+        {code}
+      </p>
+      <h1 className="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight text-neutral-50 sm:text-5xl">
+        {title}
+      </h1>
+      <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-400">
+        {details}
+      </p>
+      <a href="/" className="btn-shimmer mt-8">
+        Retour à l&apos;accueil
+      </a>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre className="mt-8 w-full max-w-3xl overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-900 p-4 text-left font-mono text-xs text-neutral-400">
           <code>{stack}</code>
         </pre>
       )}

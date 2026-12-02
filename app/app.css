@@ -97,3 +97,16 @@ body {
   animation: shimmer-sweep 3.4s infinite;
   pointer-events: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-text-reveal,
+  .btn-shimmer::after,
+  .btn-shimmer-secondary::after {
+    animation: none !important;
+  }
+}

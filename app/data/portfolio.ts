@@ -32,6 +32,7 @@ export const PROFILE = {
   name: "REBATI ABD",
   handle: "REBATI ABD",
   role: "Développeur Web Full-Stack & AI",
+  siteUrl: "https://portfolio-rebatiabd-abderrahmane-s-projects2.vercel.app",
   location: "Algérie — Remote",
   availability: "Disponible pour de nouveaux projets",
   email: "rebatiabderrahmane@gmail.com",
@@ -44,9 +45,7 @@ export const PROFILE = {
   subheadline:
     "Spécialisé en React, TypeScript et architecture front-end. J'aide les équipes produit à transformer des besoins complexes en interfaces claires, mesurables et durables.",
   socials: [
-    { label: "GitHub", href: "https://github.com" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "X / Twitter", href: "https://x.com" },
+    { label: "GitHub", href: "https://github.com/rebatiabd-prog" },
   ],
 };
 
@@ -56,7 +55,7 @@ export const PROJECTS: Project[] = [
     title: "Neqqua Nettoyage",
     category: "Site Vitrine",
     year: "2026",
-    image: "/projects/neqqua.png",
+    image: "/projects/neqqua.jpg",
     summary:
       "Site vitrine et réservation en ligne pour une entreprise de nettoyage à domicile en Essonne (91).",
     problem:

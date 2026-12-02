@@ -4,7 +4,7 @@ import { RevealHeading } from "./RevealHeading";
 export function StackAndExperience() {
   return (
     <>
-      <section id="stack" className="bg-[#09090B]">
+      <section id="stack" className="scroll-mt-24 bg-[#09090B]">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
           <RevealHeading>Stack &amp; Savoir-faire</RevealHeading>
 
@@ -39,7 +39,7 @@ export function StackAndExperience() {
         </div>
       </section>
 
-      <section id="experience" className="bg-[#111215]">
+      <section id="experience" className="scroll-mt-24 bg-[#111215]">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
           <RevealHeading>Expérience professionnelle</RevealHeading>
 

@@ -23,7 +23,7 @@ export function Hero() {
       {/* Barre supérieure (métadonnées aux coins) */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-8 font-mono text-xs uppercase tracking-widest text-neutral-500 sm:px-6 lg:px-8 dark:text-neutral-400">
         <span>{PROFILE.role}</span>
-        <span>2026</span>
+        <span>{new Date().getFullYear()}</span>
       </div>
 
       {/* Centre : Typographie WOW */}

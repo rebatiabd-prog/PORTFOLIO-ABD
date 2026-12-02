@@ -42,10 +42,12 @@ function SocialIcon({ label }: { label: string }) {
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const [projectType, setProjectType] = useState<(typeof PROJECT_TYPES)[number]>("Site vitrine");
+  const [formKey, setFormKey] = useState(0);
+  const [dismissedSuccess, setDismissedSuccess] = useState(false);
   const fetcher = useFetcher<{ ok: boolean; error?: string }>();
 
   const isSubmitting = fetcher.state !== "idle";
-  const isSuccess = fetcher.data?.ok === true;
+  const isSuccess = fetcher.data?.ok === true && !dismissedSuccess;
   const errorMessage = fetcher.data?.ok === false ? fetcher.data.error : null;
 
   const handleCopyEmail = async () => {
@@ -60,7 +62,7 @@ export function Contact() {
 
   return (
     <div className="bg-[#111215]">
-      <section id="contact" className="rounded-t-3xl border-t border-neutral-800 bg-[#09090B]">
+      <section id="contact" className="scroll-mt-24 rounded-t-3xl border-t border-neutral-800 bg-[#09090B]">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
           <div className="md:col-span-5">
@@ -134,10 +136,33 @@ export function Contact() {
                   <p className="mt-2 text-sm text-neutral-400">
                     Merci pour votre message, je vous répondrai rapidement à l&apos;adresse indiquée.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDismissedSuccess(true);
+                      setFormKey((prev) => prev + 1);
+                    }}
+                    className="btn-shimmer-secondary mt-6 px-4! py-2! text-xs!"
+                  >
+                    Envoyer un autre message
+                  </button>
                 </div>
               ) : (
-                <fetcher.Form method="post" className="space-y-5">
+                <fetcher.Form
+                  key={formKey}
+                  method="post"
+                  onSubmit={() => setDismissedSuccess(false)}
+                  className="space-y-5"
+                >
                   <input type="hidden" name="projectType" value={projectType} />
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                   {errorMessage && (
                     <div className="rounded-xl border border-red-900/60 bg-red-950/40 px-4 py-2.5 text-xs text-red-300">
                       {errorMessage}
@@ -181,7 +206,9 @@ export function Contact() {
                         name="name"
                         type="text"
                         required
-                        placeholder="Camille Laurent"
+                        maxLength={100}
+                        autoComplete="name"
+                        placeholder="Votre nom"
                         className="mt-1.5 w-full rounded-xl border border-neutral-800 bg-neutral-950/80 px-3.5 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-600 transition-colors focus:border-neutral-500 focus:outline-none"
                       />
                     </div>
@@ -197,7 +224,9 @@ export function Contact() {
                         name="email"
                         type="email"
                         required
-                        placeholder="camille@entreprise.fr"
+                        maxLength={254}
+                        autoComplete="email"
+                        placeholder="vous@exemple.com"
                         className="mt-1.5 w-full rounded-xl border border-neutral-800 bg-neutral-950/80 px-3.5 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-600 transition-colors focus:border-neutral-500 focus:outline-none"
                       />
                     </div>
@@ -215,6 +244,7 @@ export function Contact() {
                       name="message"
                       rows={4}
                       required
+                      maxLength={3000}
                       placeholder="Décrivez brièvement votre projet, vos objectifs et votre calendrier..."
                       className="mt-1.5 w-full rounded-xl border border-neutral-800 bg-neutral-950/80 px-3.5 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-600 transition-colors focus:border-neutral-500 focus:outline-none"
                     />

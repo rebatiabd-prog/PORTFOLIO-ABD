@@ -1,147 +1,43 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, FolderOpen, X } from "lucide-react";
 import { PROJECTS, type Project } from "../data/portfolio";
 import { RevealHeading } from "./RevealHeading";
 
 const CATEGORIES = ["Tous", "Site Vitrine", "Applications Web", "Design Systems", "Outils"] as const;
 
-function ProjectPreview({
-  category,
-  image,
-  title,
-}: {
-  category: Project["category"];
-  image?: string;
-  title: string;
-}) {
-  if (image) {
-    return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-neutral-800 bg-neutral-950">
-        <img
-          src={image}
-          alt={`Aperçu du site ${title}`}
-          loading="lazy"
-          className="h-full w-full origin-left scale-[1.03] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.07]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-neutral-900/80 via-neutral-900/20 to-transparent"
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-neutral-800 bg-neutral-950 p-4">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:16px_16px] opacity-60"
-      />
-      <div className="relative flex h-full flex-col justify-between transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-        <div className="flex items-center justify-between border-b border-neutral-800/80 pb-2.5">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-neutral-700" />
-            <span className="h-2 w-2 rounded-full bg-neutral-700" />
-            <span className="h-2 w-2 rounded-full bg-neutral-700" />
-          </div>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-            {category}
-          </span>
-        </div>
-
-        {category === "Site Vitrine" && (
-          <div className="mt-3 flex flex-1 flex-col justify-between rounded-lg border border-neutral-800 bg-neutral-900/90 p-3">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-              <span className="font-mono text-[10px] text-neutral-300">neqqua.fr</span>
-              <span className="rounded-full bg-neutral-800 px-2 py-0.5 font-mono text-[9px] text-neutral-400">
-                FR
-              </span>
-            </div>
-            <div className="my-auto space-y-1.5 py-2">
-              <div className="h-2.5 w-3/4 rounded bg-neutral-200/80" />
-              <div className="h-1.5 w-full rounded bg-neutral-700" />
-              <div className="h-1.5 w-5/6 rounded bg-neutral-700" />
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="h-5 w-16 rounded-full bg-neutral-200/80" />
-              <div className="h-5 w-14 rounded-full border border-neutral-700" />
-            </div>
-          </div>
-        )}
-
-        {category === "Applications Web" && (
-          <div className="mt-3 grid flex-1 grid-cols-3 gap-2">
-            <div className="col-span-2 rounded-lg border border-neutral-800 bg-neutral-900/80 p-2.5">
-              <div className="h-2 w-16 rounded bg-neutral-400/40" />
-              <div className="mt-2.5 flex items-end gap-1.5">
-                <div className="h-8 w-full rounded-xs bg-neutral-800" />
-                <div className="h-12 w-full rounded-xs bg-neutral-600/50" />
-                <div className="h-6 w-full rounded-xs bg-neutral-800" />
-                <div className="h-14 w-full rounded-xs bg-neutral-300/60" />
-              </div>
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="flex-1 rounded-lg border border-neutral-800 bg-neutral-900/80 p-2">
-                <div className="h-1.5 w-8 rounded bg-neutral-700" />
-                <div className="mt-2 h-3 w-10 rounded bg-emerald-500/30" />
-              </div>
-              <div className="flex-1 rounded-lg border border-neutral-800 bg-neutral-900/80 p-2">
-                <div className="h-1.5 w-8 rounded bg-neutral-700" />
-                <div className="mt-2 h-3 w-12 rounded bg-neutral-800" />
-              </div>
-            </div>
-          </div>
-        )}
-
-        {category === "Design Systems" && (
-          <div className="mt-3 flex flex-1 flex-col justify-center gap-2.5">
-            <div className="flex items-center gap-2">
-              <div className="h-7 w-20 rounded-full bg-neutral-200/80" />
-              <div className="h-7 w-20 rounded-full border border-neutral-700 bg-neutral-900" />
-              <div className="h-7 w-7 rounded-full border border-neutral-800 bg-neutral-900" />
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div className="h-12 rounded-lg border border-neutral-800 bg-neutral-900/80" />
-              <div className="h-12 rounded-lg border border-neutral-500/40 bg-neutral-800/40" />
-              <div className="h-12 rounded-lg border border-neutral-800 bg-neutral-900/80" />
-            </div>
-          </div>
-        )}
-
-        {category === "Outils" && (
-          <div className="mt-3 flex-1 rounded-lg border border-neutral-800 bg-neutral-900/80 p-3 font-mono text-[10px] text-neutral-400">
-            <div className="text-neutral-200">$ pulse deploy --prod</div>
-            <div className="mt-1.5 flex items-center gap-1 text-neutral-500">
-              <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
-              <span>Build completed in 1.2s</span>
-            </div>
-            <div className="mt-1 flex items-center gap-1 text-emerald-400">
-              <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
-              <span>Core Web Vitals: 98/100</span>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
 export function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>("Tous");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const filteredProjects =
     selectedCategory === "Tous"
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === selectedCategory);
 
+  const openModal = (project: Project) => {
+    triggerRef.current = document.activeElement as HTMLElement | null;
+    setActiveProject(project);
+  };
+
+  const closeModal = () => {
+    setActiveProject(null);
+    requestAnimationFrame(() => {
+      triggerRef.current?.focus();
+    });
+  };
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveProject(null);
+      if (e.key === "Escape") closeModal();
     };
     if (activeProject) {
       document.addEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        closeButtonRef.current?.focus();
+      });
     }
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
@@ -150,7 +46,7 @@ export function Projects() {
   }, [activeProject]);
 
   return (
-    <section id="projets" className="bg-[#141416]">
+    <section id="projets" className="scroll-mt-24 bg-[#141416]">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
@@ -167,7 +63,7 @@ export function Projects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                     isActive
                       ? "bg-neutral-100 text-neutral-900"
                       : "border border-neutral-800 bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200"
@@ -180,20 +76,57 @@ export function Projects() {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              onClick={() => setActiveProject(project)}
-              className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/60 transition-all duration-300 hover:border-neutral-600 hover:bg-neutral-900"
+        {filteredProjects.length === 0 ? (
+          <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-800 bg-neutral-900/40 px-6 py-16 text-center">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900 text-neutral-400">
+              <FolderOpen className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <p className="mt-4 text-sm font-medium text-neutral-200">
+              Projets à venir dans « {selectedCategory} »
+            </p>
+            <p className="mt-1.5 max-w-sm text-xs text-neutral-400">
+              De nouvelles réalisations dans cette catégorie seront publiées prochainement.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("Tous")}
+              className="btn-shimmer-secondary mt-5 px-4! py-1.5! text-xs!"
             >
-              <ProjectPreview
-                category={project.category}
-                image={project.image}
-                title={project.title}
-              />
+              Voir tous les projets
+            </button>
+          </div>
+        ) : (
+          <div
+            className={`mt-12 grid gap-5 ${
+              filteredProjects.length === 1
+                ? "max-w-md grid-cols-1"
+                : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+            }`}
+          >
+            {filteredProjects.map((project) => (
+              <article
+                key={project.id}
+                onClick={() => openModal(project)}
+                className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/60 transition-all duration-300 hover:border-neutral-600 hover:bg-neutral-900"
+              >
+                {project.image && (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-neutral-800 bg-neutral-950">
+                    <img
+                      src={project.image}
+                      alt={`Aperçu du site ${project.title}`}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      className="h-full w-full origin-left scale-[1.03] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.07]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-neutral-900/80 via-neutral-900/20 to-transparent"
+                    />
+                  </div>
+                )}
 
-              <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="flex items-center justify-between gap-4">
                       <span className="font-mono text-xs text-neutral-400">
@@ -214,13 +147,20 @@ export function Projects() {
                   </div>
 
                   <div className="mt-5 flex items-center justify-between gap-2 border-t border-neutral-800/80 pt-4">
-                    <span className="btn-shimmer-secondary gap-1.5 px-3.5! py-1.5! text-xs!">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openModal(project);
+                      }}
+                      className="btn-shimmer-secondary gap-1.5 px-3.5! py-1.5! text-xs! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
                       <span>Voir le projet</span>
                       <ArrowRight
                         className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
-                    </span>
+                    </button>
 
                     {project.liveUrl && (
                       <a
@@ -229,7 +169,7 @@ export function Projects() {
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Ouvrir ${project.title} dans un nouvel onglet`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 bg-neutral-950 text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-100"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 bg-neutral-950 text-neutral-400 transition-colors hover:border-neutral-600 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
@@ -237,8 +177,9 @@ export function Projects() {
                   </div>
                 </div>
               </article>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {activeProject && (
@@ -247,7 +188,7 @@ export function Projects() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
-          onClick={() => setActiveProject(null)}
+          onClick={closeModal}
         >
           <div
             className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-neutral-800 bg-neutral-900 p-6 shadow-xl sm:p-8"
@@ -266,10 +207,11 @@ export function Projects() {
                 </h3>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
-                onClick={() => setActiveProject(null)}
+                onClick={closeModal}
                 aria-label="Fermer la fenêtre"
-                className="rounded-full p-1.5 text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-neutral-100"
+                className="rounded-full p-1.5 text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -280,6 +222,8 @@ export function Projects() {
                 <img
                   src={activeProject.image}
                   alt={`Capture d'écran de ${activeProject.title}`}
+                  width={1280}
+                  height={800}
                   className="aspect-[16/10] w-full origin-left scale-[1.02] object-cover object-top"
                 />
               </div>

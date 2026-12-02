@@ -12,25 +12,75 @@ import {
   buildOwnerEmailHtml,
 } from "../utils/emailTemplates";
 
+const ALLOWED_PROJECT_TYPES = new Set([
+  "Site vitrine",
+  "Landing page",
+  "Application Web",
+  "E-commerce",
+  "Dashboard",
+  "Autre",
+]);
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function meta({}: Route.MetaArgs) {
+  const title = `${PROFILE.name} — ${PROFILE.role}`;
+  const description = PROFILE.subheadline;
+
   return [
-    { title: `${PROFILE.name} — ${PROFILE.role}` },
+    { title },
+    { name: "description", content: description },
+    { tagName: "link", rel: "canonical", href: PROFILE.siteUrl },
+    { property: "og:type", content: "website" },
+    { property: "og:locale", content: "fr_FR" },
+    { property: "og:url", content: PROFILE.siteUrl },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:site_name", content: PROFILE.name },
+    { name: "twitter:card", content: "summary" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
     {
-      name: "description",
-      content: PROFILE.subheadline,
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: PROFILE.name,
+        jobTitle: PROFILE.role,
+        url: PROFILE.siteUrl,
+        email: `mailto:${PROFILE.email}`,
+        sameAs: PROFILE.socials.map((s) => s.href),
+      },
     },
   ];
 }
 
 export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData();
+
+  // Honeypot anti-spam : les bots remplissent ce champ caché
+  if (String(formData.get("website") || "").trim().length > 0) {
+    return { ok: true, clientConfirmationSent: false };
+  }
+
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "").trim();
-  const projectType = String(formData.get("projectType") || "Site vitrine").trim();
+  const rawType = String(formData.get("projectType") || "Site vitrine").trim();
+  const projectType = ALLOWED_PROJECT_TYPES.has(rawType) ? rawType : "Autre";
   const message = String(formData.get("message") || "").trim();
 
   if (!name || !email || !message) {
     return { ok: false, error: "Veuillez remplir tous les champs requis." };
+  }
+
+  if (!EMAIL_REGEX.test(email) || email.length > 254) {
+    return { ok: false, error: "Veuillez saisir une adresse email valide." };
+  }
+
+  if (name.length > 100 || message.length > 3000) {
+    return {
+      ok: false,
+      error: "Le nom ou le message dépasse la longueur maximale autorisée.",
+    };
   }
 
   const apiKey = process.env.RESEND_API_KEY;
