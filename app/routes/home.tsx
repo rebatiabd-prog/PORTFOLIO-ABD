@@ -1,0 +1,116 @@
+import type { Route } from "./+types/home";
+import { Navbar } from "../components/Navbar";
+import { Hero } from "../components/Hero";
+import { Projects } from "../components/Projects";
+import { StackAndExperience } from "../components/StackAndExperience";
+import { Contact } from "../components/Contact";
+import { Footer } from "../components/Footer";
+import { PROFILE } from "../data/portfolio";
+import {
+  buildClientConfirmationHtml,
+  buildOwnerEmailHtml,
+} from "../utils/emailTemplates";
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: `${PROFILE.name} — ${PROFILE.role}` },
+    {
+      name: "description",
+      content: PROFILE.subheadline,
+    },
+  ];
+}
+
+export async function action({ request }: Route.ActionArgs) {
+  const formData = await request.formData();
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "").trim();
+  const projectType = String(formData.get("projectType") || "Site vitrine").trim();
+  const message = String(formData.get("message") || "").trim();
+
+  if (!name || !email || !message) {
+    return { ok: false, error: "Veuillez remplir tous les champs requis." };
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return { ok: false, error: "Clé API Resend manquante sur le serveur." };
+  }
+
+  const fromAddress = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+  const payload = { name, email, projectType, message };
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: `Portfolio REBATI ABD <${fromAddress}>`,
+      to: [PROFILE.email],
+      reply_to: email,
+      subject: `[Portfolio] ${projectType} — ${name}`,
+      html: buildOwnerEmailHtml(payload),
+      text: `Nom : ${name}\nEmail : ${email}\nType de projet : ${projectType}\n\nMessage :\n${message}`,
+    }),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    console.error("[Resend] Owner email failed:", response.status, errText);
+    return {
+      ok: false,
+      error: "Impossible d'envoyer le message pour le moment. Réessayez ou écrivez par email.",
+    };
+  }
+
+  let clientConfirmationSent = false;
+  try {
+    const clientRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: `REBATI ABD <${fromAddress}>`,
+        to: [email],
+        reply_to: PROFILE.email,
+        subject: `Confirmation de votre message — REBATI ABD`,
+        html: buildClientConfirmationHtml(payload),
+        text: `Bonjour ${name},\n\nVotre demande (${projectType}) a bien été reçue. Je vous répondrai rapidement.\n\nREBATI ABD`,
+      }),
+    });
+
+    if (clientRes.ok) {
+      clientConfirmationSent = true;
+    } else {
+      const errText = await clientRes.text().catch(() => "");
+      console.warn(
+        "[Resend] Client confirmation email skipped/failed:",
+        clientRes.status,
+        errText
+      );
+    }
+  } catch (err) {
+    console.warn("[Resend] Client confirmation error:", err);
+  }
+
+  return { ok: true, clientConfirmationSent };
+}
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+      <Navbar />
+      <main>
+        <Hero />
+        <Projects />
+        <StackAndExperience />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
