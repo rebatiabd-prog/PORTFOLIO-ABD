@@ -66,7 +66,7 @@ export function Contact() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
           <div className="md:col-span-5">
-            <RevealHeading>
+            <RevealHeading className="text-[clamp(1.5rem,7vw,2.25rem)]! md:text-[clamp(1.45rem,3.3vw,2.45rem)]!">
               Discutons
               <br />
               de votre

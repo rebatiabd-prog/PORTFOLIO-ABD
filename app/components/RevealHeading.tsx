@@ -35,7 +35,7 @@ export function RevealHeading({ children, className = "" }: RevealHeadingProps) 
   return (
     <div ref={ref} className="pb-1 [clip-path:inset(-15%_-10%_0_-10%)]">
       <h2
-        className={`font-display text-[clamp(1.15rem,5.2vw,3rem)] font-extrabold uppercase leading-[1.1] tracking-tight text-neutral-50 break-words ${
+        className={`font-display text-[clamp(1.15rem,5.2vw,3rem)] font-extrabold uppercase leading-[1.1] tracking-tight text-neutral-50 ${
           visible ? "animate-text-reveal" : "translate-y-full opacity-0"
         } ${className}`}
       >
