@@ -26,6 +26,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function meta({}: Route.MetaArgs) {
   const title = `${PROFILE.name} — ${PROFILE.role}`;
   const description = PROFILE.subheadline;
+  const ogImage = `${PROFILE.siteUrl}/og-image.png`;
 
   return [
     { title },
@@ -37,9 +38,14 @@ export function meta({}: Route.MetaArgs) {
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:site_name", content: PROFILE.name },
-    { name: "twitter:card", content: "summary" },
+    { property: "og:image", content: ogImage },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: title },
+    { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
+    { name: "twitter:image", content: ogImage },
     {
       "script:ld+json": {
         "@context": "https://schema.org",
@@ -47,6 +53,7 @@ export function meta({}: Route.MetaArgs) {
         name: PROFILE.name,
         jobTitle: PROFILE.role,
         url: PROFILE.siteUrl,
+        image: ogImage,
         email: `mailto:${PROFILE.email}`,
         sameAs: PROFILE.socials.map((s) => s.href),
       },
@@ -154,8 +161,14 @@ export async function action({ request }: Route.ActionArgs) {
 export default function Home() {
   return (
     <div className="min-h-screen bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-neutral-100 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-neutral-950"
+      >
+        Aller au contenu principal
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <Projects />
         <StackAndExperience />

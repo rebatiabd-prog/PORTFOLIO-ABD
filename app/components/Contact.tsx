@@ -83,6 +83,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
+                    aria-live="polite"
                     className="inline-flex items-center gap-1.5 rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 font-mono text-xs text-neutral-300 transition-colors hover:border-neutral-700 hover:bg-neutral-800 hover:text-white"
                   >
                     {copied ? (
@@ -126,7 +127,7 @@ export function Contact() {
           <div className="md:col-span-7">
             <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 sm:p-8">
               {isSuccess ? (
-                <div className="py-8 text-center">
+                <div role="status" aria-live="polite" className="py-8 text-center">
                   <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-950 text-emerald-400">
                     <Check className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -164,7 +165,10 @@ export function Contact() {
                     className="hidden"
                   />
                   {errorMessage && (
-                    <div className="rounded-xl border border-red-900/60 bg-red-950/40 px-4 py-2.5 text-xs text-red-300">
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-red-900/60 bg-red-950/40 px-4 py-2.5 text-xs text-red-300"
+                    >
                       {errorMessage}
                     </div>
                   )}
