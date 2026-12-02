@@ -35,6 +35,10 @@ export const PROFILE = {
   location: "Algérie — Remote",
   availability: "Disponible pour de nouveaux projets",
   email: "rebatiabderrahmane@gmail.com",
+  whatsapp: {
+    phone: "213555344665",
+    message: "Bonjour REBATI ABD, je vous contacte depuis votre portfolio au sujet d'un projet.",
+  },
   headline:
     "Je conçois et développe des applications web rapides, accessibles et maintenables.",
   subheadline:

@@ -5,6 +5,7 @@ import { Projects } from "../components/Projects";
 import { StackAndExperience } from "../components/StackAndExperience";
 import { Contact } from "../components/Contact";
 import { Footer } from "../components/Footer";
+import { WhatsAppButton } from "../components/WhatsAppButton";
 import { PROFILE } from "../data/portfolio";
 import {
   buildClientConfirmationHtml,
@@ -111,6 +112,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }
