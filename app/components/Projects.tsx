@@ -184,7 +184,7 @@ export function Projects() {
 
       {activeProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/80 p-4 backdrop-blur-xs"
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/80 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -193,7 +193,7 @@ export function Projects() {
           <div
             ref={dialogRef}
             tabIndex={-1}
-            className="flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-[#111215] shadow-2xl focus:outline-none"
+            className="animate-modal-in flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-[#111215] shadow-2xl focus:outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             {/* En-tête compact */}

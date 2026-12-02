@@ -77,6 +77,34 @@ body {
   animation: text-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-in {
+  animation: backdrop-in 0.18s ease-out both;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .btn-shimmer {
   @apply relative inline-flex items-center justify-center overflow-hidden rounded-full bg-neutral-100 px-6 py-2.5 text-sm font-medium text-neutral-950 shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
 }
@@ -124,6 +152,8 @@ body {
 
   .animate-fade-up,
   .animate-text-reveal,
+  .animate-backdrop-in,
+  .animate-modal-in,
   .btn-shimmer::after,
   .btn-shimmer-secondary::after {
     animation: none !important;
