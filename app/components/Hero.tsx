@@ -3,7 +3,8 @@ import { PROFILE } from "../data/portfolio";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-gradient-to-b from-neutral-900/60 via-neutral-950 to-neutral-950 pt-20 sm:pt-24">
+    <div className="bg-[#141416]">
+      <section className="relative flex min-h-svh flex-col justify-between overflow-hidden rounded-b-3xl border-b border-neutral-800 bg-gradient-to-b from-neutral-900/60 via-neutral-950 to-neutral-950 pt-20 sm:pt-24">
       {/* Trame de points subtile en arrière-plan */}
       <div
         aria-hidden="true"
@@ -68,5 +69,6 @@ export function Hero() {
         </a>
       </div>
     </section>
+    </div>
   );
 }
