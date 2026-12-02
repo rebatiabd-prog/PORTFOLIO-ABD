@@ -66,7 +66,13 @@ export function Contact() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
           <div className="md:col-span-5">
-            <RevealHeading>Discutons de votre projet</RevealHeading>
+            <RevealHeading>
+              Discutons
+              <br />
+              de votre
+              <br />
+              projet
+            </RevealHeading>
 
             <div className="mt-8 space-y-4">
               <div>
